@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Mestre RPG v3.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎲 Painel do Mestre RPG v3.0</h1>
+            <div class="version">Sistema Mestre - 37 Pontos Base</div>
+        </header>
+
+        <!-- Grid Principal -->
+        <div class="main-grid">
+            <!-- Painel de Personagens -->
+            <div class="panel personagens">
+                <h2>👥 Gestão de Personagens</h2>
+                <div class="char-form">
+                    <input type="text" id="charName" placeholder="Nome do Personagem">
+                    <input type="text" id="charClass" placeholder="Classe">
+                    <select id="charRace">
+                        <option value="humano">Humano</option>
+                        <option value="elfo">Elfo</option>
+                        <option value="anao">Anão</option>
+                        <option value="dragonborn">Dragonborn</option>
+                        <option value="orc">Orc</option>
+                        <option value="goblin">Goblin</option>
+                        <option value="tiefling">Tiefling</option>
+                        <option value="fada">Fada</option>
+                        <option value="tritao">Tritão</option>
+                        <option value="meio-fera">Meio-fera (Manual)</option>
+                    </select>
+                    <div class="atributos">
+                        <label>Vida: <input type="number" id="vida" min="1" max="20" value="10"></label>
+                        <label>Força: <input type="number" id="forca" min="1" max="20" value="10"></label>
+                        <label>Agilidade: <input type="number" id="agilidade" min="1" max="20" value="10"></label>
+                        <label>Sorte: <input type="number" id="sorte" min="1" max="20" value="10"></label>
+                        <label>Carisma: <input type="number" id="carisma" min="1" max="20" value="10"></label>
+                        <label>Inteligência: <input type="number" id="inteligencia" min="1" max="20" value="10"></label>
+                        <label>Percepção: <input type="number" id="percepcao" min="1" max="20" value="10"></label>
+                    </div>
+                    <div class="ataques">
+                        <h4>🔥 Ataques</h4>
+                        <div id="ataques-container">
+                            <!-- Campos de ataque serão adicionados via JS -->
+                        </div>
+                        <button onclick="addAtaque()">➕ Adicionar Ataque</button>
+                    </div>
+                    <button class="btn-primary" onclick="salvarPersonagem()">💾 Salvar Personagem</button>
+                </div>
+                <div id="personagens-list" class="personagens-grid"></div>
+            </div>
+
+            <!-- Ferramentas -->
+            <div class="panel ferramentas">
+                <h2>🛠️ Ferramentas</h2>
+                
+                <!-- Dados -->
+                <div class="ferramenta">
+                    <h3>🎲 Rolagem de Dados</h3>
+                    <div class="dados-grid">
+                        <button class="dado-btn" onclick="rolarDado(4)">D4</button>
+                        <button class="dado-btn" onclick="rolarDado(6)">D6</button>
+                        <button class="dado-btn" onclick="rolarDado(8)">D8</button>
+                        <button class="dado-btn" onclick="rolarDado(10)">D10</button>
+                        <button class="dado-btn" onclick="rolarDado(12)">D12</button>
+                        <button class="dado-btn primary" onclick="rolarDado(20)">D20</button>
+                    </div>
+                    <div id="resultado-dado" class="resultado-dado"></div>
+                </div>
+
+                <!-- Bloco de Notas -->
+                <div class="ferramenta">
+                    <h3>📝 Bloco de Notas</h3>
+                    <textarea id="bloco-notas" placeholder="Suas anotações salvam automaticamente..."></textarea>
+                </div>
+            </div>
+
+            <!-- Mapa Interativo -->
+            <div class="panel mapa">
+                <h2>🗺️ Mapa Interativo</h2>
+                <div class="mapa-controls">
+                    <input type="file" id="mapa-upload" accept="image/*">
+                    <button onclick="limparMapa()">🗑️ Limpar Mapa</button>
+                </div>
+                <div id="mapa-container" class="mapa-container">
+                    <canvas id="mapa-canvas"></canvas>
+                    <div id="pins-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
